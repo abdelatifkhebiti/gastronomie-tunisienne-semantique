@@ -1,0 +1,35 @@
+# =====================================================================
+#  Règles d'inférence MÉTIER (syntaxe Apache Jena)
+#  Elles s'appliquent APRÈS le raisonneur RDFS (subClassOf, subPropertyOf,
+#  domain, range), donc elles profitent de ses déductions.
+# =====================================================================
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix gt:  <http://www.semanticweb.tn/gastronomie/ontologie#>.
+
+# R5 - Un plat qui contient une chair animale (viande OU poisson) est non végétarien.
+#      Dépend de RDFS : gt:aIngredientPrincipal ⊑ gt:aIngredient et gt:Viande ⊑ gt:ChairAnimale.
+[R5_platNonVegetarien:
+    (?plat gt:aIngredient ?ing) (?ing rdf:type gt:ChairAnimale)
+    -> (?plat rdf:type gt:PlatNonVegetarien)]
+
+# R6 - Propagation des allergènes : un plat présente les allergènes de ses ingrédients.
+[R6_propagationAllergenes:
+    (?plat gt:aIngredient ?ing) (?ing gt:contientAllergene ?all)
+    -> (?plat gt:presenteAllergene ?all)]
+
+# R7 - Un plat dont le niveau d'épice est >= 3 est un plat épicé.
+[R7_platEpice:
+    (?plat gt:niveauEpice ?n) ge(?n, 3)
+    -> (?plat rdf:type gt:PlatEpice)]
+
+# R8 - Chaîne de propriétés : restaurant situé dans une ville d'un gouvernorat
+#      => le restaurant est dans ce gouvernorat.
+[R8_restaurantGouvernorat:
+    (?resto gt:situeDans ?ville) (?ville gt:villeDe ?gouv)
+    -> (?resto gt:dansGouvernorat ?gouv)]
+
+# R9 - Règle chaînée (utilise R8) : un restaurant qui propose un plat originaire
+#      de son propre gouvernorat est un restaurant de terroir.
+[R9_restaurantDeTerroir:
+    (?resto gt:dansGouvernorat ?gouv) (?resto gt:proposePlat ?plat) (?plat gt:origineRegion ?gouv)
+    -> (?resto rdf:type gt:RestaurantDeTerroir)]

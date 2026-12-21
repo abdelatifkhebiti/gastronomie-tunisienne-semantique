@@ -1,0 +1,16 @@
+# Q11 - Classement des plats par calories avec catégorie calorique calculée
+# Notions : BIND + IF imbriqués, ORDER BY DESC, LIMIT (fixé par l'API)
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX gt:      <http://www.semanticweb.tn/gastronomie/ontologie#>
+PREFIX res:     <http://www.semanticweb.tn/gastronomie/ressource/>
+
+SELECT ?plat ?nom ?calories ?niveauCalorique
+WHERE {
+  ?plat rdfs:label ?nom ; gt:calories ?calories .
+  BIND(IF(?calories >= 600, "élevé", IF(?calories >= 400, "modéré", "léger")) AS ?niveauCalorique)
+}
+ORDER BY DESC(?calories) ?nom

@@ -1,0 +1,34 @@
+# Q2 - Fiche détaillée d'un plat
+# Notions : OPTIONAL, GROUP_CONCAT DISTINCT, propriété héritée (aIngredient via subPropertyOf)
+# Paramètre : ?plat (IRI)
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX gt:      <http://www.semanticweb.tn/gastronomie/ontologie#>
+PREFIX res:     <http://www.semanticweb.tn/gastronomie/ressource/>
+
+SELECT ?nom ?description ?region ?calories ?niveauEpice ?tempsPreparation
+       (GROUP_CONCAT(DISTINCT ?ingLabel; separator=", ")  AS ?ingredients)
+       (GROUP_CONCAT(DISTINCT ?ipLabel;  separator=", ")  AS ?ingredientsPrincipaux)
+       (GROUP_CONCAT(DISTINCT ?epLabel;  separator=", ")  AS ?epices)
+       (GROUP_CONCAT(DISTINCT ?allLabel; separator=", ")  AS ?allergenes)
+       (GROUP_CONCAT(DISTINCT ?occLabel; separator=", ")  AS ?occasions)
+       (GROUP_CONCAT(DISTINCT ?catLabel; separator=", ")  AS ?categories)
+WHERE {
+  ?plat rdfs:label ?nom ;
+        gt:origineRegion ?r ;
+        gt:calories ?calories ;
+        gt:niveauEpice ?niveauEpice ;
+        gt:tempsPreparation ?tempsPreparation .
+  ?r rdfs:label ?region .
+  OPTIONAL { ?plat dcterms:description ?description }
+  OPTIONAL { ?plat gt:aIngredient ?ing . ?ing rdfs:label ?ingLabel }
+  OPTIONAL { ?plat gt:aIngredientPrincipal ?ip . ?ip rdfs:label ?ipLabel }
+  OPTIONAL { ?plat gt:aEpice ?ep . ?ep rdfs:label ?epLabel }
+  OPTIONAL { ?plat gt:presenteAllergene ?all . ?all rdfs:label ?allLabel }
+  OPTIONAL { ?plat gt:consommeLors ?occ . ?occ rdfs:label ?occLabel }
+  OPTIONAL { ?plat a ?cat . ?cat rdfs:label ?catLabel . FILTER(lang(?catLabel) = "fr") }
+}
+GROUP BY ?nom ?description ?region ?calories ?niveauEpice ?tempsPreparation

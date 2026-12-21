@@ -1,0 +1,29 @@
+# Q1 - Catalogue des plats (filtres optionnels : type, région, calories max)
+# Notions : jointures, GROUP_CONCAT, filtres paramétrés, EXISTS, ORDER BY
+# Paramètres : ?typeParam (IRI de classe), ?regionParam (IRI), ?maxCalories (entier)
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX gt:      <http://www.semanticweb.tn/gastronomie/ontologie#>
+PREFIX res:     <http://www.semanticweb.tn/gastronomie/ressource/>
+
+SELECT ?plat ?nom ?region ?calories ?niveauEpice ?tempsPreparation
+       (GROUP_CONCAT(DISTINCT ?catLabel; separator=", ") AS ?categories)
+WHERE {
+  ?plat rdfs:label ?nom ;
+        gt:origineRegion ?r ;
+        gt:calories ?calories ;
+        gt:niveauEpice ?niveauEpice ;
+        gt:tempsPreparation ?tempsPreparation .
+  ?r rdfs:label ?region .
+  ?plat a ?cat .
+  ?cat rdfs:label ?catLabel .
+  FILTER(lang(?catLabel) = "fr")
+  FILTER EXISTS { ?plat a ?typeParam }
+  FILTER(COALESCE(?r = ?regionParam, true))
+  FILTER(COALESCE(?calories <= ?maxCalories, true))
+}
+GROUP BY ?plat ?nom ?region ?calories ?niveauEpice ?tempsPreparation
+ORDER BY ?nom

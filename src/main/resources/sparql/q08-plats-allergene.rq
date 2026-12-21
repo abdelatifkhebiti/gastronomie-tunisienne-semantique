@@ -1,0 +1,18 @@
+# Q8 - Plats contenant un allergène (règle R6 de propagation)
+# Paramètre : ?allergene (IRI)
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX gt:      <http://www.semanticweb.tn/gastronomie/ontologie#>
+PREFIX res:     <http://www.semanticweb.tn/gastronomie/ressource/>
+
+SELECT ?plat ?nom (GROUP_CONCAT(DISTINCT ?ingLabel; separator=", ") AS ?ingredientsEnCause)
+WHERE {
+  ?plat gt:presenteAllergene ?allergene ;
+        rdfs:label ?nom .
+  OPTIONAL { ?plat gt:aIngredient ?ing . ?ing gt:contientAllergene ?allergene ; rdfs:label ?ingLabel }
+}
+GROUP BY ?plat ?nom
+ORDER BY ?nom

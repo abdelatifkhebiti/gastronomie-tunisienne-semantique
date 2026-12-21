@@ -1,0 +1,26 @@
+# Q13 - CONSTRUCT : sous-graphe RDF d'un plat (exporté en JSON-LD par l'API)
+# Paramètre : ?plat (IRI)
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX gt:      <http://www.semanticweb.tn/gastronomie/ontologie#>
+PREFIX res:     <http://www.semanticweb.tn/gastronomie/ressource/>
+
+CONSTRUCT {
+  ?plat a ?type ;
+        rdfs:label ?nom ;
+        gt:origineRegion ?r ;
+        gt:aIngredient ?ing ;
+        gt:presenteAllergene ?all .
+  ?r rdfs:label ?region .
+  ?ing rdfs:label ?ingLabel .
+}
+WHERE {
+  ?plat rdfs:label ?nom ; gt:origineRegion ?r .
+  ?r rdfs:label ?region .
+  OPTIONAL { ?plat a ?type . FILTER(STRSTARTS(STR(?type), STR(gt:))) }
+  OPTIONAL { ?plat gt:aIngredient ?ing . ?ing rdfs:label ?ingLabel }
+  OPTIONAL { ?plat gt:presenteAllergene ?all }
+}

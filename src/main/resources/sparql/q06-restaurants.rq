@@ -1,0 +1,28 @@
+# Q6 - Restaurants par gouvernorat, note et prix
+# Notions : propriété inférée (gt:dansGouvernorat), BIND(EXISTS), COUNT, filtres numériques
+# Paramètres : ?gouvParam (IRI, optionnel), ?noteMin (décimal), ?prixMax (décimal)
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX gt:      <http://www.semanticweb.tn/gastronomie/ontologie#>
+PREFIX res:     <http://www.semanticweb.tn/gastronomie/ressource/>
+
+SELECT ?restaurant ?nom ?ville ?gouvernorat ?note ?prixMoyen ?deTerroir (COUNT(DISTINCT ?plat) AS ?nbPlats)
+WHERE {
+  ?restaurant a gt:Restaurant ;
+              foaf:name ?nom ;
+              gt:situeDans ?v ;
+              gt:dansGouvernorat ?g ;
+              gt:note ?note ;
+              gt:prixMoyen ?prixMoyen .
+  ?v rdfs:label ?ville .
+  ?g rdfs:label ?gouvernorat .
+  OPTIONAL { ?restaurant gt:proposePlat ?plat }
+  BIND(EXISTS { ?restaurant a gt:RestaurantDeTerroir } AS ?deTerroir)
+  FILTER(COALESCE(?g = ?gouvParam, true))
+  FILTER(?note >= ?noteMin && ?prixMoyen <= ?prixMax)
+}
+GROUP BY ?restaurant ?nom ?ville ?gouvernorat ?note ?prixMoyen ?deTerroir
+ORDER BY DESC(?note)
