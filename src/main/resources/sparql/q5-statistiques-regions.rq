@@ -1,0 +1,14 @@
+# Q5 : nombre de plats et calories moyennes par région
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX gt:   <http://www.gastro.tn/ontologie#>
+PREFIX ex:   <http://www.gastro.tn/data/>
+SELECT ?region (COUNT(?plat) AS ?nombrePlats) (ROUND(AVG(?cal)) AS ?caloriesMoyennes)
+WHERE {
+  ?plat gt:origineRegion ?r ;
+        gt:calories ?cal .
+  ?r rdfs:label ?region .
+}
+GROUP BY ?region
+ORDER BY DESC(?nombrePlats) ?region

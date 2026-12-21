@@ -1,0 +1,15 @@
+# Q6 : chefs (en tant que foaf:Person) et leurs spécialités
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX gt:   <http://www.gastro.tn/ontologie#>
+PREFIX ex:   <http://www.gastro.tn/data/>
+SELECT ?chef ?nom (GROUP_CONCAT(?platNom; separator=", ") AS ?specialites)
+WHERE {
+  ?chef a foaf:Person ;
+        foaf:name ?nom ;
+        gt:specialite ?plat .
+  ?plat rdfs:label ?platNom .
+}
+GROUP BY ?chef ?nom
+ORDER BY ?nom

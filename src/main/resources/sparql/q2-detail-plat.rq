@@ -1,0 +1,19 @@
+# Q2 : fiche d'un plat avec ses ingrédients et ses allergènes (?plat remplacé par l'API)
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX gt:   <http://www.gastro.tn/ontologie#>
+PREFIX ex:   <http://www.gastro.tn/data/>
+SELECT ?nom ?region ?calories ?tempsPreparation
+       (GROUP_CONCAT(DISTINCT ?ingNom; separator=", ") AS ?ingredients)
+       (GROUP_CONCAT(DISTINCT ?allNom; separator=", ") AS ?allergenes)
+WHERE {
+  ?plat rdfs:label ?nom ;
+        gt:origineRegion ?r ;
+        gt:calories ?calories ;
+        gt:tempsPreparation ?tempsPreparation .
+  ?r rdfs:label ?region .
+  OPTIONAL { ?plat gt:aIngredient ?ing .        ?ing rdfs:label ?ingNom }
+  OPTIONAL { ?plat gt:presenteAllergene ?all .  ?all rdfs:label ?allNom }
+}
+GROUP BY ?nom ?region ?calories ?tempsPreparation

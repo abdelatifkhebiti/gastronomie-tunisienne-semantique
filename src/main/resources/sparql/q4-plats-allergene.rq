@@ -1,0 +1,12 @@
+# Q4 : plats qui contiennent un allergène donné (?allergene remplacé par l'API)
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX gt:   <http://www.gastro.tn/ontologie#>
+PREFIX ex:   <http://www.gastro.tn/data/>
+SELECT ?plat ?nom
+WHERE {
+  ?plat gt:presenteAllergene ?allergene ;
+        rdfs:label ?nom .
+}
+ORDER BY ?nom

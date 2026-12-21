@@ -1,0 +1,19 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=22, label="Vocabulaire RDFS : gastronomie tunisienne\n ", labelloc=t, nodesep=0.5, ranksep=1.1, pad=0.3];
+  node [shape=box, style="rounded,filled", fillcolor="#fdf1ec", color="#b4321e", fontname="Helvetica", fontsize=16, penwidth=1.5];
+  edge [fontname="Helvetica", fontsize=13];
+  "foaf:Person" [fillcolor="#e7f0fb", color="#1f5fa8"];
+  "xsd:integer" [shape=note, fillcolor="#f4f4f4", color="#888888"];
+  "gt:PlatNonVegetarien" [style="rounded,filled,dashed", fillcolor="#e8f6ea", color="#1a7f37"];
+  edge [arrowhead=empty, color="#b4321e"];
+  "gt:PlatPrincipal" -> "gt:Plat"; "gt:Entree" -> "gt:Plat"; "gt:Dessert" -> "gt:Plat"; "gt:PlatNonVegetarien" -> "gt:Plat";
+  "gt:Viande" -> "gt:Ingredient"; "gt:Poisson" -> "gt:Ingredient"; "gt:Chef" -> "foaf:Person";
+  edge [arrowhead=normal, color="#333333"];
+  "gt:Chef" -> "gt:Plat" [label="specialite"];
+  "gt:Plat" -> "gt:Ingredient" [label="aIngredient\n(sous-propriété : aIngredientPrincipal)"];
+  "gt:Plat" -> "gt:Region" [label="origineRegion"];
+  "gt:Ingredient" -> "gt:Allergene" [label="contientAllergene"];
+  "gt:Plat" -> "xsd:integer" [label="calories, tempsPreparation"];
+  edge [style=dashed, color="#1a7f37", fontcolor="#1a7f37"];
+  "gt:Plat" -> "gt:Allergene" [label="presenteAllergene (déduite par R6)"];
+}

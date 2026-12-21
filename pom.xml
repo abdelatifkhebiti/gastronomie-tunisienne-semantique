@@ -4,33 +4,21 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.3.4</version>
+    <relativePath/>
+  </parent>
+
   <groupId>tn.polytech</groupId>
   <artifactId>gastronomie-tunisienne-semantique</artifactId>
   <version>1.0.0</version>
-  <packaging>jar</packaging>
-  <name>Gastronomie tunisienne - Web sémantique</name>
-  <description>Base de connaissances RDF/RDFS sur la gastronomie tunisienne, inférence et web service REST (Spring Boot + Apache Jena)</description>
+  <name>Gastronomie tunisienne - Web semantique</name>
 
   <properties>
     <java.version>17</java.version>
-    <maven.compiler.source>17</maven.compiler.source>
-    <maven.compiler.target>17</maven.compiler.target>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <spring-boot.version>3.1.4</spring-boot.version>
-    <jena.version>4.10.0</jena.version>
   </properties>
-
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-dependencies</artifactId>
-        <version>${spring-boot.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
 
   <dependencies>
     <!-- Web service REST -->
@@ -38,20 +26,11 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-web</artifactId>
     </dependency>
-
-    <!-- Apache Jena : RDF, SPARQL (ARQ), raisonneurs RDFS et règles -->
+    <!-- Apache Jena : RDF, SPARQL, raisonneur RDFS et règles -->
     <dependency>
       <groupId>org.apache.jena</groupId>
-      <artifactId>apache-jena-libs</artifactId>
-      <version>${jena.version}</version>
-      <type>pom</type>
-    </dependency>
-
-    <!-- Tests d'intégration des API -->
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-test</artifactId>
-      <scope>test</scope>
+      <artifactId>jena-arq</artifactId>
+      <version>4.10.0</version>
     </dependency>
   </dependencies>
 
@@ -60,20 +39,6 @@
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
-        <version>${spring-boot.version}</version>
-        <executions>
-          <execution>
-            <goals><goal>repackage</goal></goals>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <configuration>
-          <release>17</release>
-          <parameters>true</parameters>
-        </configuration>
       </plugin>
     </plugins>
   </build>

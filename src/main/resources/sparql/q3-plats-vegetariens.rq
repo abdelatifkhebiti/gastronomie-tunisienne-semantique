@@ -1,0 +1,14 @@
+# Q3 : plats végétariens = plats qui ne sont pas de type gt:PlatNonVegetarien
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX gt:   <http://www.gastro.tn/ontologie#>
+PREFIX ex:   <http://www.gastro.tn/data/>
+SELECT ?plat ?nom ?region
+WHERE {
+  ?plat rdfs:label ?nom ;
+        gt:origineRegion ?r .
+  ?r rdfs:label ?region .
+  FILTER NOT EXISTS { ?plat a gt:PlatNonVegetarien }
+}
+ORDER BY ?nom

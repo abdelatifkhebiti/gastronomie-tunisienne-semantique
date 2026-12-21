@@ -2,191 +2,89 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gastronomie tunisienne — Web sémantique</title>
+<title>Gastronomie tunisienne - Web sémantique</title>
 <style>
-  :root { --ink:#1f2328; --muted:#636c76; --line:#d8dee4; --bg:#f6f4ef; --card:#fff;
-          --accent:#b4321e; --accent-soft:#f7e3de; --ok:#1a7f37; --mono: ui-monospace, Consolas, monospace; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:15px/1.45 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
-  header { padding:18px 28px; background:var(--ink); color:#fff; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
-  header h1 { margin:0; font-size:20px; font-weight:600; }
-  header span { color:#c9d1d9; font-size:13px; }
-  main { display:grid; grid-template-columns: 300px 1fr; gap:20px; padding:20px 28px; }
-  nav { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px; align-self:start; position:sticky; top:12px; }
-  nav button { display:block; width:100%; text-align:left; border:0; background:none; padding:8px 10px; border-radius:6px; cursor:pointer; font:inherit; color:var(--ink); }
-  nav button small { display:block; color:var(--muted); font-family:var(--mono); font-size:11px; }
-  nav button:hover { background:#eef1f4; }
-  nav button.active { background:var(--accent-soft); color:var(--accent); }
-  nav h3 { margin:10px 10px 4px; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
-  section.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:16px; }
-  .bar { display:flex; gap:12px; align-items:end; flex-wrap:wrap; }
-  label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:4px; }
-  input, select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; min-width:150px; background:#fff; }
-  .switch { flex-direction:row; align-items:center; gap:8px; font-size:14px; color:var(--ink); }
-  .go { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:8px 18px; font:inherit; cursor:pointer; }
-  .url { font-family:var(--mono); font-size:13px; color:var(--muted); margin-top:12px; word-break:break-all; }
-  .meta { display:flex; gap:10px; margin:0 0 12px; flex-wrap:wrap; }
-  .pill { font-size:12px; padding:3px 10px; border-radius:20px; background:#eef1f4; }
-  .pill.inf { background:#dafbe1; color:var(--ok); }
-  .pill.noinf { background:#ffebe9; color:var(--accent); }
-  table { border-collapse:collapse; width:100%; font-size:14px; }
-  th, td { border-bottom:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; }
-  th { font-size:12px; color:var(--muted); font-weight:600; position:sticky; top:0; background:#fff; }
-  td.num { text-align:right; font-variant-numeric:tabular-nums; }
-  .tag { display:inline-block; font-size:12px; background:#eef1f4; border-radius:4px; padding:1px 6px; margin:1px 2px 1px 0; }
-  pre { background:#0d1117; color:#e6edf3; padding:14px; border-radius:8px; overflow:auto; max-height:420px; font-size:12.5px; }
-  details summary { cursor:pointer; color:var(--muted); font-size:13px; margin-top:10px; }
-  .err { color:var(--accent); font-weight:600; }
-  .delta { font-weight:600; }
-  textarea { width:100%; min-height:150px; font-family:var(--mono); font-size:13px; padding:10px; border:1px solid var(--line); border-radius:6px; }
-  @media (max-width: 900px) { main { grid-template-columns:1fr; } nav { position:static; } }
+  body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #FAF6EF; color: #1E1B18; }
+  header { background: #1E1B18; color: #FAF6EF; padding: 18px 32px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; color: #C9BFB2; font-size: 14px; }
+  main { padding: 24px 32px; }
+  .boutons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  button { background: #fff; border: 2px solid #B4321E; color: #B4321E; border-radius: 8px; padding: 8px 14px; font-size: 15px; cursor: pointer; }
+  button:hover, button.actif { background: #B4321E; color: #fff; }
+  .options { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; font-size: 15px; }
+  #url { font-family: Consolas, monospace; color: #5A524A; margin-bottom: 10px; }
+  table { border-collapse: collapse; background: #fff; min-width: 500px; }
+  th, td { border: 1px solid #E4D9C6; padding: 7px 12px; text-align: left; font-size: 15px; }
+  th { background: #F1E7D6; }
+  .compteur { display: inline-block; background: #1F6F3A; color: #fff; border-radius: 12px; padding: 2px 12px; margin-bottom: 10px; }
+  .compteur.sans { background: #B4321E; }
+  pre { background: #1E1B18; color: #F3EDE3; padding: 14px; border-radius: 8px; max-height: 360px; overflow: auto; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Gastronomie tunisienne — base de connaissances RDF</h1>
-  <span>Spring Boot + Apache Jena · RDFS + règles métier · SPARQL</span>
+  <h1>Gastronomie tunisienne : base de connaissances RDF</h1>
+  <p>Spring Boot + Apache Jena · RDFS + règles d'inférence · SPARQL · KHEBITI Abdelatif</p>
 </header>
 <main>
-  <nav id="nav"></nav>
-  <div>
-    <section class="card">
-      <h2 id="titre" style="margin:0 0 4px;font-size:18px"></h2>
-      <p id="desc" style="margin:0 0 14px;color:var(--muted)"></p>
-      <div class="bar" id="form"></div>
-      <div class="url" id="url"></div>
-    </section>
-    <section class="card" id="out"><p style="color:var(--muted)">Choisissez une API à gauche puis « Exécuter ».</p></section>
+  <div class="boutons">
+    <button data-url="/api/plats?type=Plat">1. Tous les plats</button>
+    <button data-url="/api/plats?type=Dessert">1. Desserts</button>
+    <button data-url="/api/plats/BrikOeuf">2. Fiche : Brik à l'oeuf</button>
+    <button data-url="/api/vegetariens">3. Plats végétariens</button>
+    <button data-url="/api/allergenes/Gluten">4. Plats avec gluten</button>
+    <button data-url="/api/regions">5. Statistiques par région</button>
+    <button data-url="/api/chefs">6. Chefs</button>
+    <button data-url="/api/inference/comparaison" data-sans-option="1">7. Comparaison sans / avec</button>
+    <button data-url="/api/inference/triplets" data-sans-option="1">8. Triplets déduits</button>
+    <button data-url="/api/plats/Pizza">Erreur 404</button>
   </div>
+  <div class="options">
+    <label><input type="checkbox" id="inference" checked> avec inférence</label>
+  </div>
+  <div id="url"></div>
+  <div id="resultat"></div>
 </main>
 <script>
-const ENDPOINTS = [
-  { g:"Plats", id:"plats", t:"Catalogue des plats", path:"/api/plats", d:"Q1 — filtres type / région / calories. Essayez type=Dessert avec et sans inférence.",
-    p:[{n:"type",ref:"typesPlat"},{n:"region",ref:"gouvernorats"},{n:"maxCalories",type:"number"}] },
-  { g:"Plats", id:"detail", t:"Fiche d'un plat", path:"/api/plats/{id}", d:"Q2 + Q12 (ASK) — ingrédients, allergènes inférés, végétarien ?",
-    p:[{n:"id",ref:"plats",path:true,def:"BrikOeuf"}] },
-  { g:"Plats", id:"graphe", t:"Graphe RDF d'un plat", path:"/api/plats/{id}/graphe", d:"Q13 — CONSTRUCT exporté en JSON-LD ou Turtle.",
-    p:[{n:"id",ref:"plats",path:true,def:"Lablabi"},{n:"format",opts:["jsonld","turtle"]}], raw:true },
-  { g:"Plats", id:"veg", t:"Plats végétariens", path:"/api/plats/vegetariens", d:"Q3 — FILTER NOT EXISTS. Sans inférence, tous les plats ressortent (faux).",
-    p:[{n:"vegan",opts:["false","true"]}] },
-  { g:"Plats", id:"ing", t:"Plats par ingrédient", path:"/api/plats/par-ingredient/{ingredient}", d:"Q4 — sous-propriétés aIngredientPrincipal / aEpice.",
-    p:[{n:"ingredient",ref:"ingredients",path:true,def:"Harissa"}] },
-  { g:"Plats", id:"top", t:"Top calories", path:"/api/plats/top-calories", d:"Q11 — BIND/IF, ORDER BY, LIMIT.", p:[{n:"limit",type:"number",def:"5"}] },
-  { g:"Exploration", id:"stats", t:"Statistiques par gouvernorat", path:"/api/regions/statistiques", d:"Q5 — sous-requêtes, COUNT/AVG/MAX, HAVING.", p:[{n:"minPlats",type:"number",def:"1"}] },
-  { g:"Exploration", id:"resto", t:"Restaurants", path:"/api/restaurants", d:"Q6 — gouvernorat inféré (R8), restaurant de terroir (R9).",
-    p:[{n:"gouvernorat",ref:"gouvernorats"},{n:"noteMin",type:"number",def:"0"},{n:"prixMax",type:"number",def:"1000"}] },
-  { g:"Exploration", id:"chefs", t:"Chefs (foaf:Person)", path:"/api/chefs", d:"Q7 — réutilisation de FOAF, subClassOf + domain.", p:[{n:"experienceMin",type:"number",def:"0"}] },
-  { g:"Exploration", id:"all", t:"Allergènes", path:"/api/allergenes/{allergene}/plats", d:"Q8 / Q9 — propagation des allergènes (R6).",
-    p:[{n:"allergene",ref:"allergenes",path:true,def:"Gluten"},{n:"mode",opts:["contient","sans"]}] },
-  { g:"Exploration", id:"menu", t:"Menu d'une fête", path:"/api/occasions/{occasion}/menu", d:"Q10 — UNION par service.", p:[{n:"occasion",ref:"occasions",path:true,def:"Ramadan"}] },
-  { g:"Inférence", id:"cmp", t:"Comparaison avec / sans", path:"/api/inference/comparaison", d:"Chaque requête métier exécutée sur les deux graphes.", p:[], noinf:true },
-  { g:"Inférence", id:"istats", t:"Statistiques d'inférence", path:"/api/inference/statistiques", d:"Taille des graphes et déductions par prédicat.", p:[], noinf:true },
-  { g:"Inférence", id:"trip", t:"Triplets inférés", path:"/api/inference/triplets", d:"Graphe enrichi moins graphe de base.",
-    p:[{n:"predicat",opts:["","type","presenteAllergene","aIngredient","dansGouvernorat","specialite","travailleDans","subClassOf"]},{n:"sujet"},{n:"limit",type:"number",def:"100"}], noinf:true },
-  { g:"SPARQL", id:"sparql", t:"Requête libre", path:"/api/sparql", d:"POST — SELECT / ASK uniquement (lecture seule).", p:[], post:true },
-];
-let REF = {}, cur = null;
-const $ = s => document.querySelector(s);
+let dernier = null;
+document.querySelectorAll("button").forEach(b => b.onclick = () => { dernier = b; appeler(b); });
+document.getElementById("inference").onchange = () => { if (dernier) appeler(dernier); };
 
-async function init(){
-  try { REF = await (await fetch("/api/referentiels")).json(); } catch(e) {}
-  let html = "", g = "";
-  ENDPOINTS.forEach(e => {
-    if (e.g !== g) { g = e.g; html += `<h3>${g}</h3>`; }
-    html += `<button data-id="${e.id}">${e.t}<small>${e.post?"POST":"GET"} ${e.path}</small></button>`;
-  });
-  $("#nav").innerHTML = html;
-  $("#nav").onclick = ev => { const b = ev.target.closest("button"); if (b) select(b.dataset.id); };
-  select("cmp"); run();
+async function appeler(bouton) {
+  document.querySelectorAll("button").forEach(b => b.classList.remove("actif"));
+  bouton.classList.add("actif");
+  let url = bouton.dataset.url;
+  const avec = document.getElementById("inference").checked;
+  if (!bouton.dataset.sansOption && !avec) url += (url.includes("?") ? "&" : "?") + "inference=false";
+  document.getElementById("url").textContent = "GET " + url;
+  const reponse = await fetch(url);
+  const json = await reponse.json();
+  afficher(json, reponse.status);
 }
 
-function select(id){
-  cur = ENDPOINTS.find(e => e.id === id);
-  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.id === id));
-  $("#titre").textContent = cur.t; $("#desc").textContent = cur.d;
-  let f = cur.p.map(p => {
-    let input;
-    if (p.ref) input = `<select name="${p.n}">${p.path?"":'<option value="">(tous)</option>'}${(REF[p.ref]||[]).map(o => {
-        const v = typeof o === "string" ? o : o.id, l = typeof o === "string" ? o : o.label;
-        return `<option value="${v}" ${v===p.def?"selected":""}>${l}</option>`; }).join("")}</select>`;
-    else if (p.opts) input = `<select name="${p.n}">${p.opts.map(o=>`<option>${o}</option>`).join("")}</select>`;
-    else input = `<input name="${p.n}" type="${p.type||"text"}" value="${p.def||""}">`;
-    return `<label>${p.n}${input}</label>`;
-  }).join("");
-  if (cur.post) f = `<label style="flex:1 1 100%">requête SPARQL<textarea id="q">PREFIX gt: <http://www.semanticweb.tn/gastronomie/ontologie#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT ?plat ?nom WHERE {
-  ?plat a gt:PlatEpice ; a gt:PlatNonVegetarien ; rdfs:label ?nom .
-} ORDER BY ?nom</textarea></label>`;
-  if (!cur.noinf) f += `<label class="switch"><input type="checkbox" id="inf" checked style="min-width:0"> avec inférence</label>`;
-  f += `<button class="go" onclick="run()">Exécuter</button>`;
-  $("#form").innerHTML = f; $("#url").textContent = "";
-}
-
-function buildUrl(){
-  let path = cur.path; const qs = new URLSearchParams();
-  document.querySelectorAll("#form [name]").forEach(el => {
-    const p = cur.p.find(x => x.n === el.name);
-    if (p.path) path = path.replace(`{${p.n}}`, encodeURIComponent(el.value));
-    else if (el.value !== "") qs.set(el.name, el.value);
-  });
-  const inf = $("#inf"); if (inf && !inf.checked) qs.set("inference","false");
-  const s = qs.toString(); return path + (s ? "?" + s : "");
-}
-
-async function run(){
-  const url = buildUrl(); $("#url").textContent = (cur.post ? "POST " : "GET ") + url;
-  let res;
-  try {
-    res = cur.post
-      ? await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({requete: $("#q").value, inference: $("#inf").checked})})
-      : await fetch(url);
-  } catch(e) { $("#out").innerHTML = `<p class="err">Serveur injoignable</p>`; return; }
-  const text = await res.text();
-  if (cur.raw && res.ok) { $("#out").innerHTML = `<pre>${esc(text)}</pre>`; return; }
-  let data; try { data = JSON.parse(text); } catch(e) { $("#out").innerHTML = `<pre>${esc(text)}</pre>`; return; }
-  if (!res.ok) { $("#out").innerHTML = `<p class="err">${data.statut} ${esc(data.erreur||"")} — ${esc(data.message||"")}</p><pre>${esc(JSON.stringify(data,null,2))}</pre>`; return; }
-  render(data);
-}
-
-function render(data){
+function afficher(json, statut) {
   let html = "";
-  if ("inference" in data && "resultats" in data) {
-    html += `<div class="meta"><span class="pill ${data.inference?"inf":"noinf"}">${data.inference?"avec inférence":"sans inférence"}</span>`
-         + (data.nombre!=null?`<span class="pill">${data.nombre} résultat(s)</span>`:"") + `<span class="pill">${esc(data.requete)}</span></div>`;
-    const r = data.resultats;
-    if (Array.isArray(r)) html += table(r);
-    else if (r && typeof r === "object" && Object.values(r).every(Array.isArray)) Object.entries(r).forEach(([k,v]) => html += `<h3>${esc(k)}</h3>` + table(v));
-    else if (r && typeof r === "object") html += table([r]);
-    else html += `<p style="font-size:20px">${esc(String(r))}</p>`;
-  } else {
-    html += table(Object.entries(data).filter(([k,v]) => typeof v !== "object").map(([k,v]) => ({clé:k, valeur:v})));
-    Object.entries(data).filter(([k,v]) => typeof v === "object").forEach(([k,v]) => {
-      html += `<h3>${esc(k)}</h3>` + (Array.isArray(v) ? `<ul>${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : table(Object.entries(v).map(([a,b]) => ({[k]:a, nombre:b}))));
-    });
+  let lignes = null;
+  if (Array.isArray(json)) lignes = json;
+  else if (json.resultats) {
+    html += `<span class="compteur ${json.inference ? "" : "sans"}">${json.nombre} résultat(s) · ${json.inference ? "avec" : "sans"} inférence</span>`;
+    lignes = json.resultats;
+  } else if (json.triplets) {
+    html += `<span class="compteur">${json.tripletsBase} triplets de base → ${json.tripletsApresInference} après inférence</span>`;
+    lignes = json.triplets.map(t => ({ "triplet déduit": t }));
+  } else if (statut >= 400) {
+    html += `<span class="compteur sans">Erreur ${json.statut}</span>`;
   }
-  html += `<details><summary>JSON brut</summary><pre>${esc(JSON.stringify(data,null,2))}</pre></details>`;
-  $("#out").innerHTML = html;
+  if (lignes && lignes.length) {
+    const cols = Object.keys(lignes[0]);
+    html += "<table><tr>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr>"
+         + lignes.map(l => "<tr>" + cols.map(c => `<td>${l[c] ?? ""}</td>`).join("") + "</tr>").join("")
+         + "</table>";
+  } else if (lignes) html += "<p>Aucun résultat.</p>";
+  html += "<h3>JSON renvoyé</h3><pre>" + JSON.stringify(json, null, 2).replace(/</g, "&lt;") + "</pre>";
+  document.getElementById("resultat").innerHTML = html;
 }
-
-function table(rows){
-  if (!rows.length) return `<p style="color:var(--muted)">Aucun résultat.</p>`;
-  const cols = Object.keys(rows[0]);
-  return `<div style="overflow:auto;max-height:560px"><table><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>` +
-    rows.map(r => `<tr>${cols.map(c => cell(c, r[c], r)).join("")}</tr>`).join("") + `</table></div>`;
-}
-function cell(c, v, r){
-  if (Array.isArray(v)) return `<td>${v.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</td>`;
-  if (typeof v === "number") {
-    if (c === "avecInference" && r.sansInference !== v) return `<td class="num delta" style="color:var(--ok)">${v}</td>`;
-    return `<td class="num">${v}</td>`;
-  }
-  if (typeof v === "boolean") return `<td>${v?"✔":"✘"}</td>`;
-  return `<td>${esc(v==null?"":String(v))}</td>`;
-}
-function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
-init();
 </script>
 </body>
 </html>

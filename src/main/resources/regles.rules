@@ -1,0 +1,13 @@
+# Règles d'inférence métier (syntaxe Apache Jena).
+# Elles s'appliquent après le raisonneur RDFS (R1 subClassOf, R2 subPropertyOf, R3 domain/range).
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix gt:  <http://www.gastro.tn/ontologie#>.
+
+# R4 : un plat qui contient de la viande n'est pas végétarien
+[R4_viande:   (?plat gt:aIngredient ?i) (?i rdf:type gt:Viande)  -> (?plat rdf:type gt:PlatNonVegetarien)]
+
+# R5 : un plat qui contient du poisson n'est pas végétarien
+[R5_poisson:  (?plat gt:aIngredient ?i) (?i rdf:type gt:Poisson) -> (?plat rdf:type gt:PlatNonVegetarien)]
+
+# R6 : un plat présente les allergènes de ses ingrédients
+[R6_allergene: (?plat gt:aIngredient ?i) (?i gt:contientAllergene ?a) -> (?plat gt:presenteAllergene ?a)]

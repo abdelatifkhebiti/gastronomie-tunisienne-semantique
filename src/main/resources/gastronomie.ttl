@@ -1,0 +1,194 @@
+# =============================================================
+#  Base de connaissances : GASTRONOMIE TUNISIENNE (Turtle)
+#  Mini-projet Web sémantique - KHEBITI Abdelatif - BDIA3-TA
+#  Réutilise FOAF (foaf:Person, foaf:name)
+#  Les chefs sont des personnes fictives (données de démonstration).
+# =============================================================
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix gt:   <http://www.gastro.tn/ontologie#> .
+@prefix ex:   <http://www.gastro.tn/data/> .
+
+# =============================================================
+#  PARTIE 1 : VOCABULAIRE (schéma RDFS)
+# =============================================================
+
+# ---------- 11 classes ----------
+gt:Plat          a rdfs:Class ; rdfs:label "Plat" .
+gt:PlatPrincipal a rdfs:Class ; rdfs:subClassOf gt:Plat ; rdfs:label "Plat principal" .
+gt:Entree        a rdfs:Class ; rdfs:subClassOf gt:Plat ; rdfs:label "Entrée" .
+gt:Dessert       a rdfs:Class ; rdfs:subClassOf gt:Plat ; rdfs:label "Dessert" .
+gt:PlatNonVegetarien a rdfs:Class ; rdfs:subClassOf gt:Plat ;
+    rdfs:label "Plat non végétarien" ;
+    rdfs:comment "Classe remplie par les règles d'inférence R4 et R5." .
+
+gt:Ingredient a rdfs:Class ; rdfs:label "Ingrédient" .
+gt:Viande     a rdfs:Class ; rdfs:subClassOf gt:Ingredient ; rdfs:label "Viande" .
+gt:Poisson    a rdfs:Class ; rdfs:subClassOf gt:Ingredient ; rdfs:label "Poisson" .
+
+gt:Allergene  a rdfs:Class ; rdfs:label "Allergène" .
+gt:Region     a rdfs:Class ; rdfs:label "Région" .
+gt:Chef       a rdfs:Class ; rdfs:subClassOf foaf:Person ; rdfs:label "Chef cuisinier" .
+
+# ---------- 8 propriétés (toutes avec domain et range) ----------
+gt:aIngredient a rdf:Property ; rdfs:label "a pour ingrédient" ;
+    rdfs:domain gt:Plat ; rdfs:range gt:Ingredient .
+
+gt:aIngredientPrincipal a rdf:Property ; rdfs:label "a pour ingrédient principal" ;
+    rdfs:subPropertyOf gt:aIngredient ;
+    rdfs:domain gt:Plat ; rdfs:range gt:Ingredient .
+
+gt:origineRegion a rdf:Property ; rdfs:label "originaire de" ;
+    rdfs:domain gt:Plat ; rdfs:range gt:Region .
+
+gt:contientAllergene a rdf:Property ; rdfs:label "contient l'allergène" ;
+    rdfs:domain gt:Ingredient ; rdfs:range gt:Allergene .
+
+gt:presenteAllergene a rdf:Property ; rdfs:label "présente l'allergène (inférée par R6)" ;
+    rdfs:domain gt:Plat ; rdfs:range gt:Allergene .
+
+gt:specialite a rdf:Property ; rdfs:label "a pour spécialité" ;
+    rdfs:domain gt:Chef ; rdfs:range gt:Plat .
+
+gt:calories a rdf:Property ; rdfs:label "calories par portion" ;
+    rdfs:domain gt:Plat ; rdfs:range xsd:integer .
+
+gt:tempsPreparation a rdf:Property ; rdfs:label "temps de préparation (min)" ;
+    rdfs:domain gt:Plat ; rdfs:range xsd:integer .
+
+# =============================================================
+#  PARTIE 2 : DONNÉES
+# =============================================================
+
+# ---------- Régions ----------
+ex:Tunis    a gt:Region ; rdfs:label "Tunis" .
+ex:Sfax     a gt:Region ; rdfs:label "Sfax" .
+ex:Kairouan a gt:Region ; rdfs:label "Kairouan" .
+ex:Nabeul   a gt:Region ; rdfs:label "Nabeul" .
+ex:Sousse   a gt:Region ; rdfs:label "Sousse" .
+ex:Djerba   a gt:Region ; rdfs:label "Djerba" .
+
+# ---------- Allergènes ----------
+ex:Gluten       a gt:Allergene ; rdfs:label "Gluten" .
+ex:Oeufs        a gt:Allergene ; rdfs:label "Oeufs" .
+ex:AllergenePoisson a gt:Allergene ; rdfs:label "Poisson" .
+ex:FruitsACoque a gt:Allergene ; rdfs:label "Fruits à coque" .
+
+# ---------- Ingrédients ----------
+ex:Agneau  a gt:Viande ; rdfs:label "Agneau" .
+ex:Boeuf   a gt:Viande ; rdfs:label "Boeuf" .
+ex:Merguez a gt:Viande ; rdfs:label "Merguez" .
+ex:Merou   a gt:Poisson ; rdfs:label "Mérou" ; gt:contientAllergene ex:AllergenePoisson .
+ex:Thon    a gt:Poisson ; rdfs:label "Thon"  ; gt:contientAllergene ex:AllergenePoisson .
+
+ex:Semoule  a gt:Ingredient ; rdfs:label "Semoule" ; gt:contientAllergene ex:Gluten .
+ex:Farine   a gt:Ingredient ; rdfs:label "Farine" ;  gt:contientAllergene ex:Gluten .
+ex:Malsouka a gt:Ingredient ; rdfs:label "Feuille de malsouka" ; gt:contientAllergene ex:Gluten .
+ex:Oeuf     a gt:Ingredient ; rdfs:label "Oeuf" ; gt:contientAllergene ex:Oeufs .
+ex:Amandes  a gt:Ingredient ; rdfs:label "Amandes" ; gt:contientAllergene ex:FruitsACoque .
+ex:PoisChiches  a gt:Ingredient ; rdfs:label "Pois chiches" .
+ex:Tomate       a gt:Ingredient ; rdfs:label "Tomate" .
+ex:Poivron      a gt:Ingredient ; rdfs:label "Poivron" .
+ex:PommeDeTerre a gt:Ingredient ; rdfs:label "Pomme de terre" .
+ex:Corete       a gt:Ingredient ; rdfs:label "Corète (mloukhia)" .
+ex:Riz          a gt:Ingredient ; rdfs:label "Riz" .
+ex:Dattes       a gt:Ingredient ; rdfs:label "Dattes" .
+ex:Miel         a gt:Ingredient ; rdfs:label "Miel" .
+ex:HuileOlive   a gt:Ingredient ; rdfs:label "Huile d'olive" .
+ex:Harissa      a gt:Ingredient ; rdfs:label "Harissa" .
+
+# ---------- Plats principaux ----------
+ex:CouscousAgneau a gt:PlatPrincipal ; rdfs:label "Couscous à l'agneau" ;
+    gt:origineRegion ex:Tunis ;
+    gt:aIngredientPrincipal ex:Semoule , ex:Agneau ;
+    gt:aIngredient ex:PoisChiches , ex:Tomate , ex:Harissa ;
+    gt:calories 780 ; gt:tempsPreparation 150 .
+
+ex:CouscousPoisson a gt:PlatPrincipal ; rdfs:label "Couscous au poisson" ;
+    gt:origineRegion ex:Sfax ;
+    gt:aIngredientPrincipal ex:Semoule , ex:Merou ;
+    gt:aIngredient ex:Tomate , ex:PommeDeTerre , ex:Harissa ;
+    gt:calories 620 ; gt:tempsPreparation 120 .
+
+ex:OjjaMerguez a gt:PlatPrincipal ; rdfs:label "Ojja merguez" ;
+    gt:origineRegion ex:Tunis ;
+    gt:aIngredientPrincipal ex:Oeuf , ex:Merguez ;
+    gt:aIngredient ex:Tomate , ex:Poivron , ex:Harissa ;
+    gt:calories 520 ; gt:tempsPreparation 30 .
+
+ex:Chakchouka a gt:PlatPrincipal ; rdfs:label "Chakchouka" ;
+    gt:origineRegion ex:Kairouan ;
+    gt:aIngredientPrincipal ex:Poivron , ex:Tomate ;
+    gt:aIngredient ex:Oeuf , ex:HuileOlive ;
+    gt:calories 380 ; gt:tempsPreparation 35 .
+
+ex:Mloukhia a gt:PlatPrincipal ; rdfs:label "Mloukhia" ;
+    gt:origineRegion ex:Tunis ;
+    gt:aIngredientPrincipal ex:Corete , ex:Boeuf ;
+    gt:aIngredient ex:HuileOlive ;
+    gt:calories 690 ; gt:tempsPreparation 300 .
+
+ex:RouzJerbi a gt:PlatPrincipal ; rdfs:label "Rouz jerbi" ;
+    gt:origineRegion ex:Djerba ;
+    gt:aIngredientPrincipal ex:Riz , ex:Agneau ;
+    gt:aIngredient ex:PoisChiches , ex:Tomate ;
+    gt:calories 700 ; gt:tempsPreparation 120 .
+
+# ---------- Entrées ----------
+ex:BrikOeuf a gt:Entree ; rdfs:label "Brik à l'oeuf" ;
+    gt:origineRegion ex:Tunis ;
+    gt:aIngredientPrincipal ex:Malsouka , ex:Oeuf ;
+    gt:aIngredient ex:Thon ;
+    gt:calories 350 ; gt:tempsPreparation 20 .
+
+ex:Lablabi a gt:Entree ; rdfs:label "Lablabi" ;
+    gt:origineRegion ex:Tunis ;
+    gt:aIngredientPrincipal ex:PoisChiches ;
+    gt:aIngredient ex:Oeuf , ex:Harissa , ex:HuileOlive ;
+    gt:calories 450 ; gt:tempsPreparation 40 .
+
+ex:SaladeMechouia a gt:Entree ; rdfs:label "Salade méchouia" ;
+    gt:origineRegion ex:Nabeul ;
+    gt:aIngredientPrincipal ex:Poivron , ex:Tomate ;
+    gt:aIngredient ex:HuileOlive , ex:Harissa ;
+    gt:calories 180 ; gt:tempsPreparation 45 .
+
+ex:Fricasse a gt:Entree ; rdfs:label "Fricassé" ;
+    gt:origineRegion ex:Sousse ;
+    gt:aIngredientPrincipal ex:Farine , ex:Thon ;
+    gt:aIngredient ex:PommeDeTerre , ex:Oeuf , ex:Harissa ;
+    gt:calories 410 ; gt:tempsPreparation 60 .
+
+# ---------- Desserts ----------
+ex:Makroudh a gt:Dessert ; rdfs:label "Makroudh" ;
+    gt:origineRegion ex:Kairouan ;
+    gt:aIngredientPrincipal ex:Semoule , ex:Dattes ;
+    gt:aIngredient ex:Miel , ex:HuileOlive ;
+    gt:calories 420 ; gt:tempsPreparation 120 .
+
+ex:Baklawa a gt:Dessert ; rdfs:label "Baklawa" ;
+    gt:origineRegion ex:Tunis ;
+    gt:aIngredientPrincipal ex:Farine , ex:Amandes ;
+    gt:aIngredient ex:Miel ;
+    gt:calories 480 ; gt:tempsPreparation 150 .
+
+ex:Masfouf a gt:Dessert ; rdfs:label "Masfouf" ;
+    gt:origineRegion ex:Tunis ;
+    gt:aIngredientPrincipal ex:Semoule , ex:Dattes ;
+    gt:aIngredient ex:Miel ;
+    gt:calories 450 ; gt:tempsPreparation 40 .
+
+# ---------- Chefs (fictifs) ----------
+ex:AmiraBenYoussef a gt:Chef ; foaf:name "Amira Ben Youssef" ;
+    gt:specialite ex:CouscousAgneau , ex:Mloukhia .
+
+ex:HichemGharbi a gt:Chef ; foaf:name "Hichem Gharbi" ;
+    gt:specialite ex:CouscousPoisson , ex:Fricasse .
+
+# Nadia n'a PAS de rdf:type : elle sera déduite gt:Chef (rdfs:domain de
+# gt:specialite) puis foaf:Person (rdfs:subClassOf).
+ex:NadiaJlassi foaf:name "Nadia Jlassi" ;
+    gt:specialite ex:RouzJerbi , ex:Makroudh .
